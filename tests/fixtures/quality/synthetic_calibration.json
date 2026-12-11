@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "cases": [{
+    "id": "synthetic-calibration-only", "source_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "origin": "synthetic", "audio_condition": "clean", "duration_ms": 3000,
+    "reference_text": "가나다라마바사아자차", "observed_text": "가나다라마바사아자카",
+    "reference_boundaries": [{"id": "end", "time_ms": 1000}],
+    "observed_boundaries": [{"id": "end", "time_ms": 1250}],
+    "reference_cuts_ms": [1000, 2000], "observed_cuts_ms": [1000, 2400]
+  }]
+}

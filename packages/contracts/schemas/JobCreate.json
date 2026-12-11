@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cost_minor": {
+      "default": 10,
+      "maximum": 1000000,
+      "minimum": 1,
+      "title": "Cost Minor",
+      "type": "integer"
+    },
+    "expected_revision": {
+      "minimum": 1,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "kind": {
+      "const": "provider_probe",
+      "default": "provider_probe",
+      "title": "Kind",
+      "type": "string"
+    },
+    "provider": {
+      "const": "mock",
+      "default": "mock",
+      "title": "Provider",
+      "type": "string"
+    },
+    "request_key": {
+      "default": "default",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Request Key",
+      "type": "string"
+    },
+    "scenario": {
+      "default": "success",
+      "enum": [
+        "success",
+        "reject_400",
+        "retry_429",
+        "retry_503",
+        "response_lost"
+      ],
+      "title": "Scenario",
+      "type": "string"
+    }
+  },
+  "required": [
+    "expected_revision"
+  ],
+  "title": "JobCreate",
+  "type": "object"
+}

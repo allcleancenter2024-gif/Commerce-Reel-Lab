@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "expected_revision": {
+      "minimum": 1,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "sku": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Sku",
+      "type": "string"
+    },
+    "source_ref": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Source Ref",
+      "type": "string"
+    },
+    "specs": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 100,
+      "title": "Specs",
+      "type": "object"
+    }
+  },
+  "required": [
+    "expected_revision",
+    "sku",
+    "specs",
+    "source_ref"
+  ],
+  "title": "ProductCreate",
+  "type": "object"
+}

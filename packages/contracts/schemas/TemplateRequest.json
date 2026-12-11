@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "expected_revision": {
+      "minimum": 1,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "replace_existing": {
+      "default": false,
+      "title": "Replace Existing",
+      "type": "boolean"
+    },
+    "template": {
+      "default": "problem_demo_result",
+      "enum": [
+        "problem_demo_result",
+        "comparison",
+        "howto"
+      ],
+      "title": "Template",
+      "type": "string"
+    }
+  },
+  "required": [
+    "expected_revision"
+  ],
+  "title": "TemplateRequest",
+  "type": "object"
+}

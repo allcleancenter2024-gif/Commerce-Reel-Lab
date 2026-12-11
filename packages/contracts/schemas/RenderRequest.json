@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "expected_revision": {
+      "minimum": 1,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "kind": {
+      "const": "render",
+      "title": "Kind",
+      "type": "string"
+    },
+    "profile": {
+      "const": "vertical-1080p-30",
+      "default": "vertical-1080p-30",
+      "title": "Profile",
+      "type": "string"
+    },
+    "provider": {
+      "const": "local",
+      "default": "local",
+      "title": "Provider",
+      "type": "string"
+    },
+    "request_key": {
+      "default": "default",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Request Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "expected_revision",
+    "kind"
+  ],
+  "title": "RenderRequest",
+  "type": "object"
+}

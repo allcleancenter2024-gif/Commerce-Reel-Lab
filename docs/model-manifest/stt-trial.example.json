@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "provider": "openai", "role": "stt", "model": "", "region": "",
+  "terms_ref": "", "terms_confirmed": false,
+  "currency": "USD", "price_minor_per_minute": "0", "budget_limit_minor": 0,
+  "requires_word_timestamps": true, "word_timestamps_verified": false, "samples": []
+}

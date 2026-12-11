@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "expected_revision": {
+      "minimum": 1,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "indices": {
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Indices",
+      "type": "array"
+    }
+  },
+  "required": [
+    "expected_revision",
+    "indices"
+  ],
+  "title": "ApplySilenceRequest",
+  "type": "object"
+}

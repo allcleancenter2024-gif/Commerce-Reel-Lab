@@ -1,0 +1,361 @@
+{
+  "$defs": {
+    "Caption": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "end_ms": {
+          "exclusiveMinimum": 0,
+          "maximum": 3600000,
+          "title": "End Ms",
+          "type": "integer"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "locale": {
+          "default": "ko-KR",
+          "enum": [
+            "ko-KR",
+            "en-US"
+          ],
+          "title": "Locale",
+          "type": "string"
+        },
+        "needs_review": {
+          "default": false,
+          "title": "Needs Review",
+          "type": "boolean"
+        },
+        "revision": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "scene_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scene Id"
+        },
+        "source_word_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Source Word Ids",
+          "type": "array"
+        },
+        "start_ms": {
+          "maximum": 3600000,
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "start_ms",
+        "end_ms"
+      ],
+      "title": "Caption",
+      "type": "object"
+    },
+    "EditingDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "captions": {
+          "items": {
+            "$ref": "#/$defs/Caption"
+          },
+          "maxItems": 300,
+          "title": "Captions",
+          "type": "array"
+        },
+        "scenes": {
+          "items": {
+            "$ref": "#/$defs/Scene"
+          },
+          "maxItems": 30,
+          "title": "Scenes",
+          "type": "array"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/Segment"
+          },
+          "maxItems": 96,
+          "title": "Segments",
+          "type": "array"
+        },
+        "template": {
+          "default": "problem_demo_result",
+          "enum": [
+            "problem_demo_result",
+            "comparison",
+            "howto"
+          ],
+          "title": "Template",
+          "type": "string"
+        },
+        "words": {
+          "items": {
+            "$ref": "#/$defs/TranscriptWord"
+          },
+          "maxItems": 2000,
+          "title": "Words",
+          "type": "array"
+        }
+      },
+      "title": "EditingDocument",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "ai_generated": {
+          "default": false,
+          "title": "Ai Generated",
+          "type": "boolean"
+        },
+        "asset_refs": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Asset Refs",
+          "type": "array"
+        },
+        "caption_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Caption Ids",
+          "type": "array"
+        },
+        "claim_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "duration_ms": {
+          "exclusiveMinimum": 0,
+          "maximum": 3600000,
+          "minimum": 34,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "narration": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Narration",
+          "type": "string"
+        },
+        "visual": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Visual",
+          "type": "string"
+        }
+      },
+      "required": [
+        "duration_ms"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "format": "uuid",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "scene_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scene Id"
+        },
+        "source_in_ms": {
+          "maximum": 3600000,
+          "minimum": 0,
+          "title": "Source In Ms",
+          "type": "integer"
+        },
+        "source_out_ms": {
+          "exclusiveMinimum": 0,
+          "maximum": 3600000,
+          "title": "Source Out Ms",
+          "type": "integer"
+        },
+        "timeline_in_ms": {
+          "maximum": 3600000,
+          "minimum": 0,
+          "title": "Timeline In Ms",
+          "type": "integer"
+        },
+        "timeline_out_ms": {
+          "exclusiveMinimum": 0,
+          "maximum": 3600000,
+          "title": "Timeline Out Ms",
+          "type": "integer"
+        },
+        "track": {
+          "enum": [
+            "video",
+            "voice",
+            "music"
+          ],
+          "title": "Track",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id",
+        "source_in_ms",
+        "source_out_ms",
+        "timeline_in_ms",
+        "timeline_out_ms",
+        "track"
+      ],
+      "title": "Segment",
+      "type": "object"
+    },
+    "TranscriptWord": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "format": "uuid",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "end_ms": {
+          "exclusiveMinimum": 0,
+          "maximum": 3600000,
+          "title": "End Ms",
+          "type": "integer"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "origin": {
+          "const": "manual",
+          "default": "manual",
+          "title": "Origin",
+          "type": "string"
+        },
+        "start_ms": {
+          "maximum": 3600000,
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id",
+        "text",
+        "start_ms",
+        "end_ms"
+      ],
+      "title": "TranscriptWord",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "document": {
+      "$ref": "#/$defs/EditingDocument"
+    },
+    "expected_revision": {
+      "minimum": 1,
+      "title": "Expected Revision",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "expected_revision",
+    "document"
+  ],
+  "title": "DocumentSave",
+  "type": "object"
+}

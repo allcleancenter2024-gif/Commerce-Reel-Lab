@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "consent_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Consent Ref"
+    },
+    "duration_ms": {
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "hash": {
+      "title": "Hash",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "mime": {
+      "title": "Mime",
+      "type": "string"
+    },
+    "probe_data": {
+      "additionalProperties": true,
+      "title": "Probe Data",
+      "type": "object"
+    },
+    "project_revision": {
+      "title": "Project Revision",
+      "type": "integer"
+    },
+    "rights_basis": {
+      "title": "Rights Basis",
+      "type": "string"
+    },
+    "rights_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "revoked"
+      ],
+      "title": "Rights Status",
+      "type": "string"
+    },
+    "size_bytes": {
+      "title": "Size Bytes",
+      "type": "integer"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "uri": {
+      "title": "Uri",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "hash",
+    "mime",
+    "duration_ms",
+    "size_bytes",
+    "source",
+    "rights_basis",
+    "rights_status",
+    "consent_ref",
+    "uri",
+    "probe_data",
+    "project_revision"
+  ],
+  "title": "AssetRead",
+  "type": "object"
+}

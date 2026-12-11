@@ -1,0 +1,48 @@
+# Isolated rehearsal only: random project name, no host ports, no running API/worker.
+services:
+  postgres:
+    image: postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+    environment:
+      POSTGRES_USER: restore
+      POSTGRES_DB: commerce_restore_test
+      POSTGRES_PASSWORD: ${CRL_RESTORE_PASSWORD:?}
+    volumes: ["restore_db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "restore", "-d", "commerce_restore_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks: [isolated]
+  app:
+    image: commerce-reel-lab-api:0.2.3
+    pull_policy: never
+    environment:
+      DATABASE_URL: postgresql+psycopg://restore:${CRL_RESTORE_PASSWORD}@postgres:5432/commerce_restore_test
+      STORAGE_ROOT: /data/assets
+      APP_ENV: test
+      XDG_CACHE_HOME: /tmp/commerce-font-cache
+    volumes:
+      - restore_media:/data/assets
+      - restore_control:/data/control
+      - type: bind
+        source: ${CRL_RESTORE_BACKUP:?}
+        target: /backup
+        read_only: true
+      - type: bind
+        source: ${CRL_RESTORE_PRIVACY:?}
+        target: /privacy
+        read_only: true
+    read_only: true
+    tmpfs: [/tmp]
+    cpus: 2
+    mem_limit: 2g
+    pids_limit: 128
+    security_opt: ["no-new-privileges:true"]
+    networks: [isolated]
+networks:
+  isolated:
+    internal: true
+volumes:
+  restore_db:
+  restore_media:
+  restore_control:

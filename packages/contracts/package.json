@@ -1,0 +1,13 @@
+{
+  "name": "@commerce-reel-lab/contracts",
+  "version": "0.2.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate-types.mjs",
+    "check": "node scripts/generate-types.mjs --check"
+  },
+  "devDependencies": {
+    "json-schema-to-typescript": "^15.0.0"
+  }
+}

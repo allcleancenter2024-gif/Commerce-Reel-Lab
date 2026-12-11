@@ -1,0 +1,47 @@
+{
+  "id": "s06-optimization",
+  "order": 6,
+  "title": "핵심 경로 최적화와 전체 회귀",
+  "version": "0.2.3",
+  "recorded_at": "2026-12-12",
+  "status": "completed",
+  "basis": "current",
+  "summary": "품질 비교·편집 집계·통화 표시의 반복 비용을 줄이고 실제 PostgreSQL·FFmpeg 및 브라우저 회귀로 확인했습니다.",
+  "outcomes": [
+    "문자열 공통 가장자리 제거와 짧은 작업 행",
+    "컷 이후 씬별 자막·길이 선형 집계",
+    "통화 포맷 캐시와 합성 벤치마크",
+    "기존 Git 이력을 보존한 소스 루트 연결"
+  ],
+  "checks": [
+    {
+      "label": "전체 백엔드 회귀",
+      "status": "passed",
+      "result": "135개 통과, PostgreSQL·FFmpeg 포함"
+    },
+    {
+      "label": "Windows 단위 검사",
+      "status": "passed",
+      "result": "84개 통과, 문자열 961쌍 대조 포함"
+    },
+    {
+      "label": "브라우저 회귀",
+      "status": "passed",
+      "result": "6개 통과, 360/768/1440px"
+    },
+    {
+      "label": "합성 CER 측정",
+      "status": "passed",
+      "result": "한 글자 수정 20.4767ms → 0.0393ms; 전체가 다르면 변화 거의 없음"
+    }
+  ],
+  "blockers": [],
+  "next_step": "실제 공급자·실상품 자료로 기존 G0/G1/G2 검증을 계속합니다.",
+  "gate_note": "G0/G1/G2 미통과. 합성 성능 측정은 출시·실영상 품질 증명이 아닙니다.",
+  "evidence": [
+    {
+      "label": "최적화 및 검증 결과",
+      "path": "docs/qa/reports/OPTIMIZATION_2026-12-12.md"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "recorded_at": "2026-12-12",
+  "gate_note": "G0/G1/G2 미통과. 실제 공급자는 disabled이며 실상품 수락은 대기 중입니다.",
+  "id": "s03-quality-readiness",
+  "order": 3,
+  "title": "G0 준비·품질 측정·종속성 개선",
+  "version": "0.2.2",
+  "status": "completed",
+  "basis": "historical",
+  "summary": "실제 호출 전 준비 검사와 CER·싱크·컷 지표, 종속성·백업 증거 개선의 기존 완료 기록입니다.",
+  "outcomes": [
+    "G0 자격증명·권리·정답·예산 사전검사",
+    "CER·p95·F1 오프라인 측정",
+    "npm 잠금 오류·백업 소스 해시 수정"
+  ],
+  "checks": [
+    {
+      "label": "백엔드",
+      "status": "passed",
+      "result": "당시 122개 통과"
+    },
+    {
+      "label": "Windows 단위",
+      "status": "passed",
+      "result": "당시 71개 통과"
+    },
+    {
+      "label": "브라우저",
+      "status": "passed",
+      "result": "당시 3개 통과"
+    },
+    {
+      "label": "격리 복원",
+      "status": "passed",
+      "result": "당시 파일 322개·분석 파생본 9개 검증"
+    }
+  ],
+  "next_step": "각 단계의 Markdown·반응형 HTML 보고 체계를 추가하고 실제 G0 자료를 준비합니다.",
+  "evidence": [
+    {
+      "label": "품질·구조 검증 원문",
+      "path": "docs/qa/reports/G0_QUALITY_VALIDATION_2026-12-12.md"
+    }
+  ],
+  "blockers": []
+}

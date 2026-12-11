@@ -1,0 +1,3 @@
+name: commerce-reel-lab
+include:
+  - infra/compose.yaml

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "budget_limit_minor": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Budget Limit Minor",
+      "type": "integer"
+    },
+    "currency": {
+      "enum": [
+        "KRW",
+        "USD",
+        "EUR",
+        "JPY"
+      ],
+      "title": "Currency",
+      "type": "string"
+    },
+    "locale": {
+      "default": "ko-KR",
+      "enum": [
+        "ko-KR",
+        "en-US"
+      ],
+      "title": "Locale",
+      "type": "string"
+    },
+    "target_duration_ms": {
+      "enum": [
+        15000,
+        30000
+      ],
+      "title": "Target Duration Ms",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "target_duration_ms",
+    "budget_limit_minor",
+    "currency"
+  ],
+  "title": "ProjectCreate",
+  "type": "object"
+}

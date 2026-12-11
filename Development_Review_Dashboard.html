@@ -1,0 +1,636 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Commerce Reel Lab | 기술 실사</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:#183047;font:16px/1.7 system-ui,sans-serif}header{background:#142b42;color:white;padding:32px max(5vw,20px)}h1{font-size:clamp(25px,4vw,42px);line-height:1.2;margin:8px 0}h2{font-size:22px;color:#163d58}a{color:#087f82;overflow-wrap:anywhere}header p{color:#c9dbe9}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;max-width:1500px;margin:auto;padding:24px}nav{position:sticky;top:12px;align-self:start;max-height:95vh;overflow:auto;background:white;border-radius:14px;padding:14px}nav a{display:block;font-size:13px;padding:5px;text-decoration:none}main{min-width:0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}.card,section,.controls{background:white;border:1px solid #dce5ee;border-radius:14px;padding:20px}.card strong{display:block;font-size:28px;color:#087f82}.card.low strong{color:#a44b36}.bar{height:9px;background:#e4edf2;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#087f82}.low .bar i{background:#a44b36}section{margin:16px 0;scroll-margin-top:12px;overflow-wrap:anywhere}.tag{font-size:12px;background:#e0f2f1;color:#166b6b;padding:3px 10px;border-radius:12px}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}input,button,select{font:inherit;border:1px solid #b8cbd8;border-radius:8px;padding:8px;background:white;color:#183047}input{flex:1;min-width:130px}button{cursor:pointer}button:hover{background:#e0f2f1}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px;border-bottom:1px solid #dce5ee;text-align:left;vertical-align:top}th{background:#e8f0f6}.tablewrap{overflow:auto}pre{overflow:auto;background:#142b42;color:#eaf4fa;padding:14px;border-radius:8px}code{overflow-wrap:anywhere}footer{padding:25px;text-align:center;color:#546b80}[hidden]{display:none!important}@media(max-width:850px){.layout{display:block;padding:12px}nav{position:static;max-height:180px;margin-bottom:12px}section{padding:15px}table{min-width:600px}}@media print{nav,.controls{display:none}.layout{display:block;padding:0}body{background:white}section{break-inside:auto;border:0}header{background:white;color:black}header p{color:black}.card{break-inside:avoid}}
+</style><header><small>TECHNICAL DUE DILIGENCE · 2026.12.11</small><h1>Commerce Reel Lab<br>최종 개발 검증 대시보드</h1><p>Vrew 기능 비교 · 조건부 GO · 실제 API 및 장비 시험 전</p></header><div class="layout"><nav aria-label="목차"><a href="#p1">계획서 · 1. 최종 판단</a><a href="#p2">계획서 · 2. 기존 계획서 수정 감사</a><a href="#p3">계획서 · 3. Vrew 비교 기능 매트릭스</a><a href="#p4">계획서 · 4. 기술·모델 검증 결과</a><a href="#p5">계획서 · 5. 아키텍처 및 제품 범위</a><a href="#p6">계획서 · 6. 일정과 인력</a><a href="#p7">계획서 · 7. 장비 및 비용 검증</a><a href="#p8">계획서 · 8. 검증 게이트와 리스크</a><a href="#p9">계획서 · 9. 결론</a><a href="#p10">계획서 · 10. 통합 근거 원장</a><a href="#i1">지시서 · 1. 목적 및 작업 원칙</a><a href="#i2">지시서 · 2. 저장소 및 실행 환경</a><a href="#i3">지시서 · 3. 필수 데이터 계약</a><a href="#i4">지시서 · 4. API 및 상태 계약</a><a href="#i5">지시서 · 5. 모델 연결 지시</a><a href="#i6">지시서 · 6. 편집·렌더 구현</a><a href="#i7">지시서 · 7. 화면 요구</a><a href="#i8">지시서 · 8. 테스트 및 출시 기준</a><a href="#i9">지시서 · 9. 보안·권리·운영</a><a href="#i10">지시서 · 10. 개발 순서 / 완료 정의</a><a href="#i11">지시서 · 11. 근거 원장</a></nav><main><div class="cards"><div class="card">제한 MVP<strong>81 / 100</strong>높음<div class="bar"><i style="width:81%"></i></div></div><div class="card">범용 제품<strong>61 / 100</strong>중간<div class="bar"><i style="width:61%"></i></div></div><div class="card low">8주 전 기능<strong>44 / 100</strong>낮음<div class="bar"><i style="width:44%"></i></div></div><div class="card">2인 MVP<strong>8–10주</strong>문서 기반 추정</div></div><div class="controls"><label for="kind">문서</label><select id="kind"><option value="">전체</option><option>계획서</option><option>지시서</option></select><input id="q" aria-label="본문 검색" placeholder="기능·모델·테스트 검색"><button id="reset">초기화</button><button onclick="window.print()">인쇄 / PDF</button><span id="count" aria-live="polite"></span></div><section id="p1" data-kind="계획서"><span class="tag">계획서</span><h2>1. 최종 판단</h2>
+<p><strong>쇼핑 숏츠 특화 MVP: 높음 / Vrew와 유사한 범용 편집 제품: 중간 / 8주 내 전 기능 동등 구현: 낮음.</strong> 이는 문서 기반 공학적 판단이며 성공 확률이나 실측 점수가 아니다. 기존 Development_Plan.md 전체(07~11절 및 출처 원장)를 직접 검토하고 최초 첨부 3장의 기능과 Vrew 공개 기능[R1,R2]을 대조했다. 실제 원본 영상은 제공되지 않았으므로 영상 내부 작동이나 Vrew 내부 모델·코드는 검증하지 않았다. 기존 시장 보고서의 매출 자료는 본 기술 실사의 검증 대상이 아니다.</p>
+<p>평가 기준: 기능 구현 수단 25, 공식 API 접근성 20, 편집·품질 난이도 20, 일정 현실성 20, 운영·권리 15점. MVP는 23+16+15+16+11=81/100(높음), 범용 제품은 20+14+9+9+9=61(중간), 8주 전 기능은 16+12+5+3+8=44(낮음). 75 이상 높음, 50~74 중간, 50 미만 낮음. 점수는 주관적 설계 평가이고 계정·장비 실험 후 갱신한다.</p>
+</section><section id="p2" data-kind="계획서"><span class="tag">계획서</span><h2>2. 기존 계획서 수정 감사</h2>
+<table>
+<thead>
+<tr>
+  <th>기존 내용</th>
+  <th>문제</th>
+  <th>최종 결정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>8주, 1~2명</td>
+  <td>P0와 PDF/블로그/리퍼포징/성과까지 혼재</td>
+  <td>2인 8~10주 제한 MVP, P1 별도</td>
+</tr>
+<tr>
+  <td>텍스트 기반 편집</td>
+  <td>STT+FFmpeg만으로 문서형 편집 완성 불가</td>
+  <td>EDL, 원본 시간↔편집 시간, undo/redo, 프록시 미리보기</td>
+</tr>
+<tr>
+  <td>15초 고정</td>
+  <td>원고 길이와 모델 클립 길이 불일치</td>
+  <td>15/30/60초 템플릿 중 MVP 15/30; 실제 음성 길이 우선</td>
+</tr>
+<tr>
+  <td>최대 3회 재시도·중복 과금 방지</td>
+  <td>외부 API의 멱등성 보장 불명</td>
+  <td>제출 불확실 상태 별도, 작업 ID 조회 후 재시도; 예산 예약</td>
+</tr>
+<tr>
+  <td>OpenAI TTS 종료 예정</td>
+  <td>기존 모델에 신규 투자 위험</td>
+  <td>Realtime 기반 신규 음성 PoC 또는 교체 공급자 [R4,R5]</td>
+</tr>
+<tr>
+  <td>Flow/Veo/Lyria</td>
+  <td>UI 구독과 API 접근·과금 다름</td>
+  <td>Flow 수동 가져오기; 공식 영상/음악 API 선택 연결</td>
+</tr>
+<tr>
+  <td>LM Studio 호스트</td>
+  <td>호환 엔드포인트가 동일 품질 의미 아님</td>
+  <td>실제 모델별 JSON·한국어·메모리 평가</td>
+</tr>
+<tr>
+  <td>20개 중 19 렌더</td>
+  <td>성공률만으로 품질 판단 불가</td>
+  <td>음성·자막·상품·권리·장애·복원 테스트 추가</td>
+</tr>
+<tr>
+  <td>SRT/MP4/TXT, MOV/XML</td>
+  <td>NLE XML 형식이 서로 다름</td>
+  <td>P0 기본 3종; P1 대상 편집기별 별도</td>
+</tr>
+<tr>
+  <td>수익 분석</td>
+  <td>조회·GMV·확정 수수료가 다름</td>
+  <td>CSV 출처 원장; 초기 게시 및 태그는 수동</td>
+</tr>
+<tr>
+  <td>SQLite 또는 Postgres</td>
+  <td>동시 작업과 마이그레이션 불명</td>
+  <td>PostgreSQL 단일 기준; 테스트 환경도 동일</td>
+</tr>
+</tbody>
+</table>
+</section><section id="p3" data-kind="계획서"><span class="tag">계획서</span><h2>3. Vrew 비교 기능 매트릭스</h2>
+<p>기준: 첨부 이미지의 기능 문구를 기능군으로 묶음. 우위나 동일 품질을 입증하는 표가 아니다. P0=제한 MVP, P1=확장, P2=장기.</p>
+<table>
+<thead>
+<tr>
+  <th>비교 기능</th>
+  <th>단계</th>
+  <th>구현 범위</th>
+  <th>가능성</th>
+  <th>검증</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>텍스트→영상 / 블로그</td>
+  <td>P0/P1</td>
+  <td>상품 원고→씬→실사/이미지 합성; URL은 P1</td>
+  <td>높음</td>
+  <td>원고와 결과의 주장 일치</td>
+</tr>
+<tr>
+  <td>쇼츠 템플릿 / 기존 영상 숏폼</td>
+  <td>P0/P1</td>
+  <td>3개 템플릿, 수동 구간 선택; 자동 하이라이트 P1</td>
+  <td>높음</td>
+  <td>세로 크롭과 상품 가림 검수</td>
+</tr>
+<tr>
+  <td>스트리밍 / 팟캐스트 / 인터뷰</td>
+  <td>P1</td>
+  <td>STT+구간 추천+요약; 장시간 분할</td>
+  <td>중간</td>
+  <td>화자·문맥 보존, 원본 시간 연결</td>
+</tr>
+<tr>
+  <td>무음 제거 / 텍스트 컷 편집</td>
+  <td>P0</td>
+  <td>단어 시간 매핑, 비파괴 EDL, 미리보기</td>
+  <td>높음</td>
+  <td>삭제 후 자막·음성 동기</td>
+</tr>
+<tr>
+  <td>원고 가져오기 / 일괄 수정</td>
+  <td>P0</td>
+  <td>TXT 입력, 자막 검색·치환, undo</td>
+  <td>높음</td>
+  <td>원고와 발화 불일치 표시</td>
+</tr>
+<tr>
+  <td>PDF→영상</td>
+  <td>P1</td>
+  <td>텍스트 추출, 스캔 OCR 선택, 페이지 근거</td>
+  <td>높음</td>
+  <td>표·이미지 누락 경고</td>
+</tr>
+<tr>
+  <td>자동 자막 / 번역 / SRT</td>
+  <td>P0</td>
+  <td>STT, 한국어·영어 우선, 검수 UI</td>
+  <td>높음</td>
+  <td>CER 및 싱크 평가</td>
+</tr>
+<tr>
+  <td>XML/MOV/TXT/HEIC/MPEG</td>
+  <td>P1</td>
+  <td>P0 MP4/SRT/TXT; NLE별 XML 및 변환 검증</td>
+  <td>중간</td>
+  <td>실제 편집기 왕복 테스트</td>
+</tr>
+<tr>
+  <td>장면 전환점 감지</td>
+  <td>P0</td>
+  <td>PySceneDetect/FFmpeg, 사용자 수정</td>
+  <td>높음</td>
+  <td>정답 컷 대비 F1</td>
+</tr>
+<tr>
+  <td>캐릭터 / 립싱크</td>
+  <td>P2</td>
+  <td>별도 아바타 엔진, 동의 및 권리</td>
+  <td>낮음~중간</td>
+  <td>한국어 립싱크·표정</td>
+</tr>
+<tr>
+  <td>AI 음성 / TTS</td>
+  <td>P0</td>
+  <td>교체형 음성 어댑터, 3~5개 음색</td>
+  <td>높음</td>
+  <td>발음, 길이, 상업 조건</td>
+</tr>
+<tr>
+  <td>녹음·녹화 / 스마트폰 QR</td>
+  <td>P1</td>
+  <td>MediaRecorder, 만료 토큰, 동일 네트워크 또는 TLS</td>
+  <td>중간</td>
+  <td>권한·기기 호환·재접속</td>
+</tr>
+<tr>
+  <td>무료 영상 소스 / AI 이미지 / 효과</td>
+  <td>P0/P1</td>
+  <td>권리 확인된 업로드·기본 효과; 검색/생성 P1</td>
+  <td>중간</td>
+  <td>라이선스 원장, 상품 외형</td>
+</tr>
+<tr>
+  <td>AI 내 목소리</td>
+  <td>P2</td>
+  <td>동의·철회·보관·오용 방지 별도 설계</td>
+  <td>낮음~중간</td>
+  <td>동의 증빙 및 삭제</td>
+</tr>
+<tr>
+  <td>쇼핑 특화 근거·비용·성과</td>
+  <td>P0/P1</td>
+  <td>주장 승인, 비용 원장 P0; CSV 성과 P1</td>
+  <td>높음</td>
+  <td>근거 없는 주장 차단, GMV와 수익 분리</td>
+</tr>
+</tbody>
+</table>
+</section><section id="p4" data-kind="계획서"><span class="tag">계획서</span><h2>4. 기술·모델 검증 결과</h2>
+<table>
+<thead>
+<tr>
+  <th>기술</th>
+  <th>최종 역할</th>
+  <th>문서상 확인과 제한</th>
+  <th>선택</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ChatGPT / OpenAI API</td>
+  <td>한국어 원고, JSON 씬, 주장 후보</td>
+  <td>Structured Outputs 지원[R3]; 구독과 API 별도; 스키마 준수≠사실성</td>
+  <td>필수 어댑터, 모델 ID 계정 확인 후 고정</td>
+</tr>
+<tr>
+  <td>Gemini</td>
+  <td>상품 사진·클립 분석, 번역, 보조 검수</td>
+  <td>생성 모델별 기능 다름[R8]; SKU 사실 보장 불가</td>
+  <td>선택 검수, 실패 시 수동</td>
+</tr>
+<tr>
+  <td>Google Flow</td>
+  <td>수동 제작·편집 실험</td>
+  <td>UI와 크레딧 문서[R6,R7]; 범용 자동화 API는 확인되지 않음</td>
+  <td>수동 파일 import</td>
+</tr>
+<tr>
+  <td>Veo / 대체 Google 영상 모델</td>
+  <td>생성 클립</td>
+  <td>비동기 Veo 인터페이스 문서[R8]; 길이/비율/해상도/지역/쿼터 확인</td>
+  <td>P0 옵션, 사용 불가 시 실사</td>
+</tr>
+<tr>
+  <td>Google Music= Lyria로 해석</td>
+  <td>배경음</td>
+  <td>공식 음악 API[R9]; 모델별 조건·권리 확인</td>
+  <td>선택 기능, 허가 음원 대체</td>
+</tr>
+<tr>
+  <td>LM Studio</td>
+  <td>로컬 요약·교정</td>
+  <td>OpenAI 호환, 구조화 출력 문서[R11]; 모델별 지원 다름</td>
+  <td>선택, 호스트 실행</td>
+</tr>
+<tr>
+  <td>Docker</td>
+  <td>서비스 패키징</td>
+  <td>GPU·네트워크 공식 문서[R12,R13]</td>
+  <td>필수, CPU 기본 프로파일</td>
+</tr>
+<tr>
+  <td>STT/FFmpeg/PySceneDetect</td>
+  <td>인식·편집·검출</td>
+  <td>FFmpeg 필터[R14]; STT/검출 정확도 실측 필요</td>
+  <td>필수, 독립 worker</td>
+</tr>
+<tr>
+  <td>음성 공급자</td>
+  <td>한국어 내레이션</td>
+  <td>tts-1/tts-1-hd/gpt-4o-mini-tts 2027-01-06 종료; gpt-realtime-2.1-mini는 기존 speech endpoint와 호환되지 않음[R4,R5]</td>
+  <td>새 인터페이스 PoC, 대체 공급자/업로드</td>
+</tr>
+</tbody>
+</table>
+<p>권장 모델 조합은 단일 모델이 모든 기능을 처리하는 구조가 아니다. 개발 시작 시 실제 사용 가능 ID, SDK 버전, 계정 지역, 상업 이용 조건, 요청 크기, 응답 포맷, 비용, 데이터 보관 정책을 provider manifest에 기록한다. Google Flow Music과 Lyria API도 동일 서비스로 가정하지 않는다. 계정의 연령·이용 자격을 준수하고 필요한 경우 보호자/적격 운영자의 승인을 받는다. 우회하지 않는다.</p>
+</section><section id="p5" data-kind="계획서"><span class="tag">계획서</span><h2>5. 아키텍처 및 제품 범위</h2>
+<p>React/TypeScript UI → FastAPI → PostgreSQL + 파일 저장소 → Redis 작업 큐 → LLM/STT/TTS/영상/음악 adapter → FFmpeg worker → QA → MP4/SRT/TXT. 원본 불변, 버전별 프로젝트, 소스 SHA256, 시간 단위 ms, 렌더는 프레임 단위 정규화. 원고와 STT 단어를 구분하고 EDL에 source_in/out과 timeline_in/out 저장. 자막 줄 분할은 원본을 자르지 않는다. 선택 삭제 시 음성/영상/자막 공통 시간 변환. 360px에서는 검수·검색 중심, 정밀 편집은 데스크톱 우선. 브라우저에서 저해상도 프록시를 재생하고 서버 렌더 결과와 비교. 사용자 승인 없이 게시하지 않는다.</p>
+<p>P0 제외: 완전 자동 상품 발굴·태그, 음성 복제, 아바타, 실시간 공동편집, 장시간 방송 자동 재편집, 모든 언어/음색, 전 NLE 호환, Vrew UI 복제. 100개 언어와 200개 음성은 첨부 광고의 기능 표기이며 본 프로젝트 지원 약속이 아니다.</p>
+</section><section id="p6" data-kind="계획서"><span class="tag">계획서</span><h2>6. 일정과 인력</h2>
+<table>
+<thead>
+<tr>
+  <th>단계</th>
+  <th>기간(2인 기준)</th>
+  <th>산출물 / 게이트</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>W1</td>
+  <td>1주</td>
+  <td>모델·계정·장비 PoC, 한국어 5개, 렌더 1개, 비용/권리 확인 G0</td>
+</tr>
+<tr>
+  <td>W2</td>
+  <td>1주</td>
+  <td>Compose, DB, 업로드, 권한, 원본 저장, mock provider</td>
+</tr>
+<tr>
+  <td>W3</td>
+  <td>1주</td>
+  <td>상품 근거 원장, 구조화 대본, 3 템플릿, 승인</td>
+</tr>
+<tr>
+  <td>W4~5</td>
+  <td>2주</td>
+  <td>STT, EDL, 무음, 자막 일괄 수정/undo, 프록시</td>
+</tr>
+<tr>
+  <td>W6</td>
+  <td>1주</td>
+  <td>TTS 교체형, 음악/클립 선택 연결, 15/30초 렌더 G1</td>
+</tr>
+<tr>
+  <td>W7</td>
+  <td>1주</td>
+  <td>QA, 비용 제한, 작업 복구, 기본 대시보드</td>
+</tr>
+<tr>
+  <td>W8</td>
+  <td>1주</td>
+  <td>20개 영상 수락 시험, 설치·운영 문서 G2</td>
+</tr>
+<tr>
+  <td>W9~10</td>
+  <td>0~2주</td>
+  <td>결함 수정, 보안/복원 검증, 출시 유보 여유</td>
+</tr>
+<tr>
+  <td>P1</td>
+  <td>추가 6~10주</td>
+  <td>PDF·블로그·방송·QR·성과 CSV·추가 포맷</td>
+</tr>
+<tr>
+  <td>P2</td>
+  <td>추가 12~24주 이상</td>
+  <td>아바타·목소리·정교한 편집·다국어·다중 사용자</td>
+</tr>
+</tbody>
+</table>
+<p>1인 숙련 개발자: MVP 12~16주, 2인: 8~10주, 3인: 6~8주(병렬화 가능 시). Vrew 범용 기능에 근접하는 목표는 2~3인 6~12개월 이상 추정, 동등 품질 보장 없음. 2인 MVP 80~100 인일(주 5일). 역할 A: backend/media/infra, B: frontend/editor/QA; 외부 검수 별도. 인력 숙련도·예산 미제공이므로 계약 견적 아님.</p>
+</section><section id="p7" data-kind="계획서"><span class="tag">계획서</span><h2>7. 장비 및 비용 검증</h2>
+<p>CPU 8코어/RAM 32GB/SSD 1TB는 권장 개발 기준이지 요구 확정 아님. 클라우드 생성+CPU 편집 가능. 로컬 LLM/STT는 RAM/VRAM 12~24GB 선택 및 실측. Windows WSL2/Linux와 Mac은 GPU 프로파일 분리. LM Studio는 host 연결과 인증을 실제 환경에서 시험하고 외부 공개 금지.
+기존 비용 계산은 가정으로 유효: Veo 표준 예시 $0.40/초[R10], 8초×1.5회=$4.80, 16초×2회=$12.80; 기타 $0.50~2이면 각각 $5.30~6.80, $13.30~14.80. 100편은 $530~680, $1,330~1,480. 이는 세금·저장·전송·인건비·실패 과금·광고 제외, 실제 사용 모델과 요금표 재확인. 사용자 지정 예산 상한을 넘으면 신규 작업 중단. GMV를 수익으로 표시하지 않는다.</p>
+</section><section id="p8" data-kind="계획서"><span class="tag">계획서</span><h2>8. 검증 게이트와 리스크</h2>
+<p>G0: 실제 계정 호출 및 상업 조건 확인, 비용 원장, 모델 manifest, 5개 한국어 샘플, 로컬/클라우드 대체 경로. 실패 시 해당 기능 제외. G1: 실제 상품 5종, 원고→수정→렌더→재열기, 원본 손실 없음. G2: 20개 영상 중 19개 이상 최종 렌더, 20개 모두 권리/주장 승인, 미승인 내보내기 차단, 한국어 CER 목표 10% 이하(깨끗한 음성), 싱크 p95 250ms 이하, 컷 F1 0.85 이상(수동 라벨 ±0.5초), 프로젝트 복원, 비용 초과 차단. 모든 목표는 제안 기준이며 아직 실측하지 않았다.</p>
+<table>
+<thead>
+<tr>
+  <th>위험</th>
+  <th>심각도</th>
+  <th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>외부 모델 종료/지역 제한</td>
+  <td>높음</td>
+  <td>adapter, 실제 smoke test, 수동 import</td>
+</tr>
+<tr>
+  <td>상품 이미지 왜곡</td>
+  <td>높음</td>
+  <td>상품 실사 우선, 생성 장면은 설명용, 사람 검수</td>
+</tr>
+<tr>
+  <td>타임라인 오류</td>
+  <td>높음</td>
+  <td>단일 EDL, 프레임/시간 변환 테스트</td>
+</tr>
+<tr>
+  <td>중복 과금</td>
+  <td>높음</td>
+  <td>작업 ID·예약 예산·불확실 제출 수동 조정</td>
+</tr>
+<tr>
+  <td>개인정보/권리</td>
+  <td>높음</td>
+  <td>업로드 검증·삭제·동의·비밀키 분리</td>
+</tr>
+<tr>
+  <td>자동 상품 태그/수익화</td>
+  <td>중간~높음</td>
+  <td>초기 수동; 업로드 API와 상품 태그 기능 별개[R15,R16]</td>
+</tr>
+</tbody>
+</table>
+</section><section id="p9" data-kind="계획서"><span class="tag">계획서</span><h2>9. 결론</h2>
+<p>기존 제안 모델은 모두 역할이 있으나 모델만으로 Vrew 수준 편집기를 구현할 수 없다. 핵심은 미디어 엔진, 편집 상태 모델, 비동기 작업 및 검수이다. 제한 MVP는 조건부 GO, 8주 전 기능 복제는 NO-GO. 최초 1주 게이트를 통과한 뒤 일정·범위를 확정한다. 실제 API 호출·계정·PC 벤치마크·영상 품질 시험은 미수행이다.</p>
+</section><section id="p10" data-kind="계획서"><span class="tag">계획서</span><h2>10. 통합 근거 원장</h2>
+<ul>
+<li>A1: 기존 Development_Plan.md (직접 열람, 07~11절 및 S01~S25).</li>
+<li>A2: 최초 사용자 첨부 이미지 3장 (스트리밍/인터뷰/블로그/숏폼, 12개 기능 카드, 자막/편집/에셋 목록).</li>
+<li>[R1] <a href="https://vrew.ai/ko/?redirect=false">Vrew 공식 기능</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R2] <a href="https://vrew.ai/ko/feature/text-based-video-editing/">Vrew 텍스트 편집</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R3] <a href="https://developers.openai.com/api/docs/guides/structured-outputs">OpenAI Structured Outputs</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R4] <a href="https://developers.openai.com/api/docs/guides/text-to-speech">OpenAI TTS 및 이전 안내</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R5] <a href="https://developers.openai.com/api/docs/deprecations">OpenAI 종료 일정</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R6] <a href="https://support.google.com/flow/answer/16353333?hl=en">Google Flow</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R7] <a href="https://support.google.com/flow/answer/16526234?hl=en">Google Flow 크레딧</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R8] <a href="https://googlecloudplatform.github.io/genmedia-creative-studio/core/foundation-models/">Google 영상 생성 모델·인터페이스</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R9] <a href="https://docs.cloud.google.com/gemini/platform/models/music/generate-music?hl=en">Lyria 음악 API</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R10] <a href="https://ai.google.dev/gemini-api/docs/pricing?hl=ko">Gemini 가격</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R11] <a href="https://lmstudio.ai/docs/developer">LM Studio 개발자 문서</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R12] <a href="https://docs.docker.com/compose/how-tos/gpu-support/">Docker GPU</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R13] <a href="https://docs.docker.com/compose/how-tos/networking/">Docker 네트워크</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R14] <a href="https://ffmpeg.org/ffmpeg-filters.html">FFmpeg 필터</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R15] <a href="https://developers.google.com/youtube/data/guides/uploading_a_video">YouTube 업로드 API</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R16] <a href="https://support.google.com/youtube/answer/10191533?hl=en">YouTube 상품 태그</a> — 2026-12-11 공개 문서 검색 확인</li>
+</ul>
+</section><section id="i1" data-kind="지시서"><span class="tag">지시서</span><h2>1. 목적 및 작업 원칙</h2>
+<p>2인 8~10주 제한 MVP를 구현한다. Vrew의 기능군만 참고하며 디자인/브랜드/유료 자산을 복제하지 않는다. P0 외 기능은 feature flag로 차단하고 모형 구현을 완료로 표시하지 않는다. 기존 계획서 07~11절의 주요 기능을 아래 수락 기준으로 구체화한다. API 자격·연령 요건·권리 조건을 준수한다. 초기에는 로컬/비공개 검증 및 수동 내보내기만 제공한다.</p>
+</section><section id="i2" data-kind="지시서"><span class="tag">지시서</span><h2>2. 저장소 및 실행 환경</h2>
+<pre><code class="language-text">commerce-reel-lab/
+  apps/web/       React + TypeScript
+  services/api/   FastAPI, SQLAlchemy, Alembic
+  services/worker/ queue, FFmpeg, STT, providers
+  packages/contracts/ JSON Schema, generated types
+  infra/          compose.yaml, env.example, migrations
+  tests/          unit, integration, e2e, fixtures
+  docs/           ADR, runbook, model-manifest, QA reports
+</code></pre>
+<p>Compose: web, api, worker, postgres, redis, storage(로컬 파일 또는 S3 호환). CPU 기본, GPU 선택 profile. 이미지 버전 고정, non-root, healthcheck, DB migration, persistent volume, 개발용 비밀키 예제는 빈 값. LM Studio는 호스트에서 별도 실행. host.docker.internal 연결을 OS별 테스트하고 인증/방화벽을 적용. Docker socket을 앱에 마운트하지 않는다. 시작 명령은 README에 <code>docker compose up --build</code>로 문서화하되 실제 설치 후 검증한다.</p>
+</section><section id="i3" data-kind="지시서"><span class="tag">지시서</span><h2>3. 필수 데이터 계약</h2>
+<table>
+<thead>
+<tr>
+  <th>엔터티</th>
+  <th>필수 필드</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Project</td>
+  <td>id, owner, locale, target_duration_ms, revision, status, budget_limit_minor, currency</td>
+</tr>
+<tr>
+  <td>Product / Claim</td>
+  <td>sku, specs, source_ref, verified_at / claim_id, evidence_ref, approved_by, status</td>
+</tr>
+<tr>
+  <td>Asset</td>
+  <td>id, hash, mime, duration_ms, source, rights_status, consent_ref, uri</td>
+</tr>
+<tr>
+  <td>Segment</td>
+  <td>id, asset_id, source_in_ms, source_out_ms, timeline_in_ms, timeline_out_ms, track, revision</td>
+</tr>
+<tr>
+  <td>Caption</td>
+  <td>id, text, start_ms, end_ms, source_word_ids, locale, revision</td>
+</tr>
+<tr>
+  <td>Scene</td>
+  <td>id, visual, narration, caption_ids, claim_ids, asset_refs, ai_generated</td>
+</tr>
+<tr>
+  <td>Job</td>
+  <td>id, provider, model, request_hash, operation_id, status, attempt, reserved_cost, actual_cost, error_code</td>
+</tr>
+<tr>
+  <td>Approval / Export</td>
+  <td>revision, actor, timestamp, checks / id, file_hash, profile, revision</td>
+</tr>
+<tr>
+  <td>Metric (P1)</td>
+  <td>platform, video_id, observed_at, views, clicks, orders, GMV, commission, refunds, ad_cost, currency, source</td>
+</tr>
+</tbody>
+</table>
+<p>시간은 정수 ms; 구간은 [in,out), 음수/역전 금지. timeline 겹침은 트랙별 제한, 총 영상 길이는 선택 템플릿과 일치. 가격·스펙 주장에는 승인된 claim_id 필수. 사용자 수정 시 revision 증가 및 해당 승인 무효화. 원본 hash 불변. optimistic concurrency(If-Match 또는 revision), 충돌 409. 금액은 최소 통화 단위 또는 Decimal, 부동소수점 금지.</p>
+</section><section id="i4" data-kind="지시서"><span class="tag">지시서</span><h2>4. API 및 상태 계약</h2>
+<table>
+<thead>
+<tr>
+  <th>메서드</th>
+  <th>경로</th>
+  <th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>POST</td>
+  <td>/projects</td>
+  <td>프로젝트 생성 201</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td>/projects/{id}/assets</td>
+  <td>파일 검사 및 등록 201</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td>/projects/{id}/claims</td>
+  <td>주장 후보 등록</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td>/projects/{id}/storyboard</td>
+  <td>승인 가능한 씬 초안 202</td>
+</tr>
+<tr>
+  <td>PATCH</td>
+  <td>/projects/{id}/timeline</td>
+  <td>revision 검사, EDL 변경</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td>/projects/{id}/approve</td>
+  <td>승인 대상 revision 기록</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td>/projects/{id}/jobs</td>
+  <td>생성/렌더 작업 202 + job id</td>
+</tr>
+<tr>
+  <td>GET</td>
+  <td>/jobs/{id}</td>
+  <td>상태·비용·오류</td>
+</tr>
+<tr>
+  <td>POST</td>
+  <td>/jobs/{id}/cancel</td>
+  <td>가능한 취소, 과금 상태 유지</td>
+</tr>
+<tr>
+  <td>GET</td>
+  <td>/projects/{id}/exports/{export_id}</td>
+  <td>권한 검사 후 파일</td>
+</tr>
+<tr>
+  <td>GET</td>
+  <td>/projects/{id}/costs</td>
+  <td>예약/확정/불확실 비용</td>
+</tr>
+</tbody>
+</table>
+<p>프로젝트: draft → facts_verified → storyboard_approved → generating → rendered → qa_passed → export_approved → exported. 변경 시 해당 단계 이후 승인 무효화. Job: queued → submitting → submitted → running → succeeded/failed/cancelled; 응답 유실은 submission_unknown. 400/401/403은 자동 반복 금지, 429/5xx는 지수 백오프+지터(최대 3회, 공급자 정책 우선). 외부 제출의 멱등성이 없으면 unknown에서 자동 재제출 금지. DB unique(request_hash, project, revision, kind), 트랜잭션 outbox, worker lease 및 heartbeat로 복구. 내부 멱등성은 외부 중복 과금 보장을 뜻하지 않는다.</p>
+</section><section id="i5" data-kind="지시서"><span class="tag">지시서</span><h2>5. 모델 연결 지시</h2>
+<p>Provider interface: capabilities(), estimate(), submit(), poll(), cancel(), normalize(), healthcheck(). 동기 LLM도 공통 job 결과로 저장. Manifest에 실제 model ID, SDK, endpoint, 입력·출력, 사용 가능 지역, 권리, 단가, 확인일, 대체 경로 기록.
+OpenAI: JSON Schema 구조화 출력, 거절·불완전 응답 검출, 근거 없는 주장은 draft로 유지. Gemini: 상품 이미지/영상 분석과 번역; 결과는 사실 인증 아님. Flow: 사용자가 내보낸 클립 import, UI 자동화 금지. Veo: 공식 API long-running operation ID 저장, 지원 클립 길이/비율 확인, 실패 시 실사 사용. Lyria: 공식 API 또는 권리 확보 음원, 음악 트랙 별도. LM Studio: 로컬 LLM, 실제 모델별 JSON/한국어 benchmark, 인터넷 없이 로컬 처리 가능한 범위 표시. TTS: 기존 speech 모델 종료일 2027-01-06 고려, gpt-realtime-2.1-mini용 신규 인터페이스 검증 또는 대체 공급자; 음성 파일 업로드 fallback. 모든 공급자 mock 구현 필수.</p>
+</section><section id="i6" data-kind="지시서"><span class="tag">지시서</span><h2>6. 편집·렌더 구현</h2>
+<ol>
+<li>ffprobe로 입력 길이·회전·SAR·코덱·오디오 검출; 허가된 파일만 등록. 2. STT 결과의 단어/구간 타임스탬프 보존; 불확실 구간 사용자 교정. 3. 무음 검출은 후보만 표시, 기본 제안 500ms 이상/−35dB(튜닝 필요); 실제 삭제는 EDL로 적용. 4. 편집 시간 재계산 및 SRT 생성, 단순 자막 수정은 컷 변경과 분리. 5. 프록시/썸네일 생성, 화면 자르기·상품 가림 체크. 6. FFmpeg에서 1080×1920, 30fps, H.264/AAC, yuv420p, SAR 1:1, 한국어 폰트 사용권 확인, 자막 ASS 및 SRT 별도. 7. 음악 ducking, 음성 우선, 내부 목표 −14~−16 LUFS 및 −1 dBTP 이하; 측정 후 조정. 8. 출력 ffprobe 검사, 해시 저장, 권리/주장/AI 표시 검수 후 다운로드. 자막 안전 영역은 플랫폼 UI 변동에 따라 실제 기기 확인. 명령 인수 배열 사용, shell interpolation 금지.</li>
+</ol>
+</section><section id="i7" data-kind="지시서"><span class="tag">지시서</span><h2>7. 화면 요구</h2>
+<p>프로젝트 목록, 상품 근거 입력·승인, 원고/씬 편집, 자막 목록, 프록시 영상, 간단 타임라인, 작업 큐·비용, 검수함, 내보내기. 360/768/1440px 대응; 모바일은 검수 중심. 상태/오류/예산 경고를 텍스트로 표시. 키보드 포커스, 레이블, 충분한 명암, undo/redo. 3개 템플릿(문제→시연→결과, 비교, 사용법). 15/30초 선택. 가격/상품효능·가짜 후기 자동 승인 금지.</p>
+</section><section id="i8" data-kind="지시서"><span class="tag">지시서</span><h2>8. 테스트 및 출시 기준</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>테스트</th>
+  <th>합격 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>T01</td>
+  <td>공급자 실제 연결</td>
+  <td>G0에서 5개 한국어 샘플, 실제 ID/비용/권리 기록; 미승인 공급자 disabled</td>
+</tr>
+<tr>
+  <td>T02</td>
+  <td>JSON/근거</td>
+  <td>잘못된 스키마 거절, 미승인 주장 0건 내보내기</td>
+</tr>
+<tr>
+  <td>T03</td>
+  <td>EDL</td>
+  <td>무음 삭제/undo/redo/재열기 후 시간 일치, 원본 해시 불변</td>
+</tr>
+<tr>
+  <td>T04</td>
+  <td>자막</td>
+  <td>깨끗한 음성 CER≤10%, p95 싱크≤250ms; 소음 샘플 별도 기록</td>
+</tr>
+<tr>
+  <td>T05</td>
+  <td>장면</td>
+  <td>정답 컷 ±0.5초 기준 F1≥0.85</td>
+</tr>
+<tr>
+  <td>T06</td>
+  <td>렌더</td>
+  <td>20편 중 ≥19 성공, 성공 파일 포맷/길이 ±1프레임 검증</td>
+</tr>
+<tr>
+  <td>T07</td>
+  <td>실패</td>
+  <td>429, 5xx, timeout, worker 종료, 제출 응답 유실에서 안전 복구</td>
+</tr>
+<tr>
+  <td>T08</td>
+  <td>예산</td>
+  <td>잔액보다 예약비 큰 요청 거절, unknown 자동 재제출 없음</td>
+</tr>
+<tr>
+  <td>T09</td>
+  <td>권리</td>
+  <td>미승인/철회 자산 차단, 개인정보 삭제</td>
+</tr>
+<tr>
+  <td>T10</td>
+  <td>보안</td>
+  <td>다른 프로젝트 접근 403/404, 경로 탈출/SSRF/위조 MIME 차단</td>
+</tr>
+<tr>
+  <td>T11</td>
+  <td>UI</td>
+  <td>360/768/1440px, 키보드/스크린리더 기본 검사</td>
+</tr>
+<tr>
+  <td>T12</td>
+  <td>복원</td>
+  <td>DB+asset 백업으로 프로젝트 열기/동일 EDL 재렌더</td>
+</tr>
+<tr>
+  <td>T13</td>
+  <td>실제 상품</td>
+  <td>5개 SKU에서 상품 외형/주장 사람 승인, 가짜 후기 없음</td>
+</tr>
+</tbody>
+</table>
+<p>테스트 표본: 5개 상품×4 변형=20편, 15/30초 혼합, 세로/가로 원본, 깨끗한 음성/소음 포함. 한국어 정답 전사와 컷 타임코드 수동 작성. CER=(삽입+삭제+치환)/정답 문자수; 공백·문장부호 정규화 규칙 기록. p95는 수동 기준 경계의 절대 오차. 렌더 성공률은 표본 결과이지 장기 SLA 아님. 성능은 장비별 벤치마크(렌더 벽시계, p50/p95, RAM, 디스크, API 비용); 목표 시간은 G0에서 확정.</p>
+</section><section id="i9" data-kind="지시서"><span class="tag">지시서</span><h2>9. 보안·권리·운영</h2>
+<p>업로드 용량·길이·동시 작업 제한, MIME magic 검사, 임시 파일 정리, PDF/URL은 P1 별도 샌드박스와 SSRF 방어. 경로 정규화, 권한 체크, TLS(외부 접속 시), 비밀키 서버 저장, 로그에서 개인정보/키 제거. 삭제 요청 시 원본·파생본·보존 정책에 따른 백업 처리. 라이선스·동의·생성 모델·출처·해시 기록. 초기 수동 게시 및 태그; 공개 자동 업로드는 제외. 모니터링은 job ID, latency, 오류 분류, 예약/실제 비용, 저장량. DB/파일 일관 백업과 복원 리허설.</p>
+</section><section id="i10" data-kind="지시서"><span class="tag">지시서</span><h2>10. 개발 순서 / 완료 정의</h2>
+<p>W1 G0 PoC, W2 인프라, W3 상품·대본, W4~5 편집, W6 렌더·음성, W7 QA·비용, W8 수락, W9~10 여유. 각 PR에는 테스트·마이그레이션·문서·오류 처리·보안 검토 포함. G0 미통과 공급자는 기능 제외; G2 필수 항목 실패 시 출시 보류. 납품: 소스, lockfile, Compose, env.example, DB migration, mock fixture, 실제 검증 로그(비밀 제거), 테스트 보고서, 설치/복원/운영 문서, 알려진 결함 및 P1 backlog. 실제 계정·PC·유료 호출은 아직 검증하지 않았으므로 이 문서는 구현 완료 증명서가 아니다.</p>
+</section><section id="i11" data-kind="지시서"><span class="tag">지시서</span><h2>11. 근거 원장</h2>
+<p>A1 기존 Development_Plan.md, A2 최초 Vrew 첨부 이미지 3장. 아래는 개발 계획서와 동일한 공식 출처 ID.</p>
+<ul>
+<li>[R1] <a href="https://vrew.ai/ko/?redirect=false">Vrew 공식 기능</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R2] <a href="https://vrew.ai/ko/feature/text-based-video-editing/">Vrew 텍스트 편집</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R3] <a href="https://developers.openai.com/api/docs/guides/structured-outputs">OpenAI Structured Outputs</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R4] <a href="https://developers.openai.com/api/docs/guides/text-to-speech">OpenAI TTS 및 이전 안내</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R5] <a href="https://developers.openai.com/api/docs/deprecations">OpenAI 종료 일정</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R6] <a href="https://support.google.com/flow/answer/16353333?hl=en">Google Flow</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R7] <a href="https://support.google.com/flow/answer/16526234?hl=en">Google Flow 크레딧</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R8] <a href="https://googlecloudplatform.github.io/genmedia-creative-studio/core/foundation-models/">Google 영상 생성 모델·인터페이스</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R9] <a href="https://docs.cloud.google.com/gemini/platform/models/music/generate-music?hl=en">Lyria 음악 API</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R10] <a href="https://ai.google.dev/gemini-api/docs/pricing?hl=ko">Gemini 가격</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R11] <a href="https://lmstudio.ai/docs/developer">LM Studio 개발자 문서</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R12] <a href="https://docs.docker.com/compose/how-tos/gpu-support/">Docker GPU</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R13] <a href="https://docs.docker.com/compose/how-tos/networking/">Docker 네트워크</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R14] <a href="https://ffmpeg.org/ffmpeg-filters.html">FFmpeg 필터</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R15] <a href="https://developers.google.com/youtube/data/guides/uploading_a_video">YouTube 업로드 API</a> — 2026-12-11 공개 문서 검색 확인</li>
+<li>[R16] <a href="https://support.google.com/youtube/answer/10191533?hl=en">YouTube 상품 태그</a> — 2026-12-11 공개 문서 검색 확인</li>
+</ul>
+</section></main></div><footer>점수는 공학적 평가이며 실측 성공률이 아닙니다. 외부 출처 링크 확인에는 인터넷이 필요합니다.</footer><script>const sections=[...document.querySelectorAll('section')],q=document.getElementById('q'),kind=document.getElementById('kind');for(const t of document.querySelectorAll('table')){const w=document.createElement('div');w.className='tablewrap';t.before(w);w.append(t)}function filter(){let n=0;for(const s of sections){s.hidden=!!((kind.value&&s.dataset.kind!==kind.value)||!s.textContent.toLowerCase().includes(q.value.trim().toLowerCase()));if(!s.hidden)n++;const a=document.querySelector('nav a[href="#'+s.id+'"]');if(a)a.hidden=s.hidden}document.getElementById('count').textContent=n+'개 섹션'}q.addEventListener('input',filter);kind.addEventListener('change',filter);document.getElementById('reset').onclick=()=>{q.value='';kind.value='';filter()};filter();</script></html>

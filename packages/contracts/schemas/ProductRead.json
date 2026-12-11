@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "project_revision": {
+      "title": "Project Revision",
+      "type": "integer"
+    },
+    "sku": {
+      "title": "Sku",
+      "type": "string"
+    },
+    "source_ref": {
+      "title": "Source Ref",
+      "type": "string"
+    },
+    "specs": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Specs",
+      "type": "object"
+    },
+    "verified_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Verified At"
+    }
+  },
+  "required": [
+    "id",
+    "sku",
+    "specs",
+    "source_ref",
+    "verified_at",
+    "project_revision"
+  ],
+  "title": "ProductRead",
+  "type": "object"
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "budget_limit_minor": {
+      "title": "Budget Limit Minor",
+      "type": "integer"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "currency": {
+      "enum": [
+        "KRW",
+        "USD",
+        "EUR",
+        "JPY"
+      ],
+      "title": "Currency",
+      "type": "string"
+    },
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "locale": {
+      "enum": [
+        "ko-KR",
+        "en-US"
+      ],
+      "title": "Locale",
+      "type": "string"
+    },
+    "owner": {
+      "format": "uuid",
+      "title": "Owner",
+      "type": "string"
+    },
+    "revision": {
+      "title": "Revision",
+      "type": "integer"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "facts_verified",
+        "storyboard_approved",
+        "generating",
+        "rendered",
+        "qa_passed",
+        "export_approved",
+        "exported"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "target_duration_ms": {
+      "title": "Target Duration Ms",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "owner",
+    "locale",
+    "target_duration_ms",
+    "revision",
+    "status",
+    "budget_limit_minor",
+    "currency",
+    "created_at"
+  ],
+  "title": "ProjectRead",
+  "type": "object"
+}

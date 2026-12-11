@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "version": "0.2.2",
+  "schema_revision": "0004_operations",
+  "row_counts_verified": true,
+  "archive_files_verified": 322,
+  "source_hashes_verified": 1,
+  "same_edl_rerender": true,
+  "render_qa": {
+    "passed": true,
+    "checks": {
+      "dimensions": true,
+      "fps": true,
+      "frames": true,
+      "video_codec": true,
+      "pixel_format": true,
+      "sample_aspect_ratio": true,
+      "audio_codec": true,
+      "audio_layout": true,
+      "duration": true
+    },
+    "duration_ms": 15000,
+    "integrated_lufs": null,
+    "true_peak_dbtp": null,
+    "warnings": [
+      "SILENT_AUDIO_REQUIRES_HUMAN_REVIEW"
+    ],
+    "source": "local_ffmpeg",
+    "human_review_required": true
+  },
+  "rerender_ms": 7161,
+  "disabled_restored_credentials": true,
+  "retained": false,
+  "current_operator_source_verified": true,
+  "backed_up_analysis_files": 9
+}

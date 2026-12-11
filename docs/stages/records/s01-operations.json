@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-12-12",
+  "gate_note": "G0/G1/G2 미통과. 실제 공급자는 disabled이며 실상품 수락은 대기 중입니다.",
+  "id": "s01-operations",
+  "order": 1,
+  "title": "로컬 운영 보호·백업·복원",
+  "version": "0.2.0",
+  "status": "completed",
+  "basis": "historical",
+  "summary": "수동 제작 MVP에 유지보수·백업·복원·삭제 원장·저장 상한을 연결한 기존 완료 기록입니다.",
+  "outcomes": [
+    "일관 DB/파일 백업과 격리 복원",
+    "동일 EDL 재렌더·원본 보존",
+    "삭제 원장·고아 정리·저장/렌더 상한"
+  ],
+  "checks": [
+    {
+      "label": "백엔드",
+      "status": "passed",
+      "result": "당시 98개 통과"
+    },
+    {
+      "label": "브라우저",
+      "status": "passed",
+      "result": "당시 360/768/1440px 3개 통과"
+    },
+    {
+      "label": "격리 복원",
+      "status": "passed",
+      "result": "당시 파일 193개·동일 EDL 재렌더 검증"
+    }
+  ],
+  "next_step": "FFmpeg 무음·장면 후보와 프록시를 연결합니다.",
+  "evidence": [
+    {
+      "label": "운영 검증 원문",
+      "path": "docs/qa/reports/OPERATIONS_2026-12-12.md"
+    }
+  ],
+  "blockers": []
+}

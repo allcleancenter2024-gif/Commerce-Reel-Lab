@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actual_cost": {
+      "maximum": 1000000,
+      "minimum": 0,
+      "title": "Actual Cost",
+      "type": "integer"
+    },
+    "evidence_ref": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Evidence Ref",
+      "type": "string"
+    },
+    "reason": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "failed",
+        "cancelled"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "actual_cost",
+    "evidence_ref",
+    "reason"
+  ],
+  "title": "ReconcileRequest",
+  "type": "object"
+}

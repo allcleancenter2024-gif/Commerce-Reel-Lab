@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-12-12",
+  "gate_note": "G0/G1/G2 미통과. 실제 공급자는 disabled이며 실상품 수락은 대기 중입니다.",
+  "id": "s02-media-analysis",
+  "order": 2,
+  "title": "무음·장면 후보와 프록시",
+  "version": "0.2.1",
+  "status": "completed",
+  "basis": "historical",
+  "summary": "승인 원본의 로컬 분석과 사용자가 선택한 무음의 비파괴 삭제를 구현한 기존 완료 기록입니다.",
+  "outcomes": [
+    "무음·장면 후보를 정수 ms로 보존",
+    "프록시·썸네일·권한 검사",
+    "선택 무음 삭제·승인 무효화·undo/redo"
+  ],
+  "checks": [
+    {
+      "label": "백엔드",
+      "status": "passed",
+      "result": "당시 103개 통과"
+    },
+    {
+      "label": "Windows 단위",
+      "status": "passed",
+      "result": "당시 52개 재확인"
+    },
+    {
+      "label": "브라우저",
+      "status": "passed",
+      "result": "당시 3개 화면 크기 통과"
+    }
+  ],
+  "next_step": "실제 G0 준비 점검과 품질 측정 도구를 구현합니다.",
+  "evidence": [
+    {
+      "label": "분석 검증 원문",
+      "path": "docs/qa/reports/MEDIA_ANALYSIS_2026-12-12.md"
+    }
+  ],
+  "blockers": []
+}

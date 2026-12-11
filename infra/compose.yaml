@@ -1,0 +1,159 @@
+x-runtime: &runtime
+  image: commerce-reel-lab-api:0.2.3
+  pull_policy: never
+  environment: &api_environment
+    DATABASE_URL: postgresql+psycopg://${CRL_POSTGRES_USER}:${CRL_POSTGRES_PASSWORD}@postgres:5432/${CRL_POSTGRES_DB:-commerce_reel_lab}
+    APP_ENV: development
+    PROVIDER_MODE: mock
+    LIVE_PROVIDERS_ENABLED: "false"
+    P1_FEATURES_ENABLED: "false"
+    STORAGE_ROOT: /data/assets
+
+services:
+  postgres:
+    image: postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+    environment:
+      POSTGRES_DB: ${CRL_POSTGRES_DB:-commerce_reel_lab}
+      POSTGRES_USER: ${CRL_POSTGRES_USER:?Run scripts/bootstrap_local.py first}
+      POSTGRES_PASSWORD: ${CRL_POSTGRES_PASSWORD:?Run scripts/bootstrap_local.py first}
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    user: redis
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redis_data:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    <<: *runtime
+    pull_policy: build
+    build:
+      context: ..
+      dockerfile: infra/api.Dockerfile
+      target: runtime
+    command: ["alembic", "-c", "services/api/alembic.ini", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  storage-init:
+    image: commerce-reel-lab-api:0.2.3
+    pull_policy: never
+    user: "0:0"
+    command: ["python", "-c", "import os; os.chown('/data/assets',10001,10001); os.chmod('/data/assets',0o700)"]
+    volumes: ["media_data:/data/assets"]
+    restart: "no"
+
+  api:
+    <<: *runtime
+    ports: ["127.0.0.1:${CRL_API_PORT:-8010}:8000"]
+    volumes: ["media_data:/data/assets"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      storage-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=5)"]
+      interval: 5s
+      timeout: 6s
+      retries: 12
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+
+  worker:
+    <<: *runtime
+    cpus: 2
+    mem_limit: 2g
+    pids_limit: 128
+    volumes: ["media_data:/data/assets"]
+    environment:
+      <<: *api_environment
+      REDIS_URL: redis://redis:6379/0
+    command: ["commerce-worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      storage-init:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "commerce-worker", "--healthcheck"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+
+  postgres-test:
+    image: postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+    profiles: ["test"]
+    environment:
+      POSTGRES_DB: commerce_reel_lab_test
+      POSTGRES_USER: commerce_test
+      POSTGRES_PASSWORD: ${CRL_TEST_POSTGRES_PASSWORD:?Run scripts/bootstrap_local.py first}
+    ports: ["127.0.0.1:55433:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U commerce_test -d commerce_reel_lab_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/web.Dockerfile
+    ports: ["127.0.0.1:${CRL_WEB_PORT:-8011}:8080"]
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+
+
+  test-runner:
+    profiles: ["test"]
+    build:
+      context: ..
+      dockerfile: infra/api.Dockerfile
+      target: tests
+    environment:
+      DATABASE_URL: postgresql+psycopg://commerce_test:${CRL_TEST_POSTGRES_PASSWORD}@postgres-test:5432/commerce_reel_lab_test
+      TEST_DATABASE_URL: postgresql+psycopg://commerce_test:${CRL_TEST_POSTGRES_PASSWORD}@postgres-test:5432/commerce_reel_lab_test
+      APP_ENV: test
+      LIVE_PROVIDERS_ENABLED: "false"
+      P1_FEATURES_ENABLED: "false"
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:
+  media_data:

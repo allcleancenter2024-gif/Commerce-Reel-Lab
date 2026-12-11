@@ -1,0 +1,52 @@
+{
+  "backup": {
+    "backup_id": "15d69293-cc99-4ed7-a800-4a4c2e91f851",
+    "verified": true,
+    "files": 193,
+    "version": "0.2.0"
+  },
+  "restore": {
+    "passed": true,
+    "version": "0.2.0",
+    "schema_revision": "0004_operations",
+    "row_counts_verified": true,
+    "archive_files_verified": 193,
+    "source_hashes_verified": 1,
+    "snapshot_id": "a9e96da7-9bdf-4f58-a824-1f4822f53699",
+    "snapshot_hash": "cd2d50c42ad9b11a3ed2473f9dfdfea0635a4c42aa6a886752bd188fe2611d0f",
+    "project_revision": 13,
+    "same_edl_rerender": true,
+    "render_qa": {
+      "passed": true,
+      "checks": {
+        "dimensions": true,
+        "fps": true,
+        "frames": true,
+        "video_codec": true,
+        "pixel_format": true,
+        "sample_aspect_ratio": true,
+        "audio_codec": true,
+        "audio_layout": true,
+        "duration": true
+      },
+      "duration_ms": 15000,
+      "integrated_lufs": null,
+      "true_peak_dbtp": null,
+      "warnings": [
+        "SILENT_AUDIO_REQUIRES_HUMAN_REVIEW"
+      ],
+      "source": "local_ffmpeg",
+      "human_review_required": true
+    },
+    "rerender_ms": 6581,
+    "disabled_restored_credentials": true,
+    "applied_deletions": [],
+    "backup_id": "15d69293-cc99-4ed7-a800-4a4c2e91f851",
+    "isolation": {
+      "project": "crl-restore-cdef72bf8a33",
+      "host_ports": false,
+      "internal_network": true
+    },
+    "retained": false
+  }
+}

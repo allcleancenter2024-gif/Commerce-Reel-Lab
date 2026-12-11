@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "expected_revision": {
+      "minimum": 1,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "word_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Word Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "expected_revision",
+    "word_ids"
+  ],
+  "title": "CutWordsRequest",
+  "type": "object"
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "actual_minor": {
+      "title": "Actual Minor",
+      "type": "integer"
+    },
+    "available_minor": {
+      "title": "Available Minor",
+      "type": "integer"
+    },
+    "budget_limit_minor": {
+      "title": "Budget Limit Minor",
+      "type": "integer"
+    },
+    "cost_source": {
+      "const": "mock",
+      "title": "Cost Source",
+      "type": "string"
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string"
+    },
+    "reserved_minor": {
+      "title": "Reserved Minor",
+      "type": "integer"
+    },
+    "uncertain_reserved_minor": {
+      "title": "Uncertain Reserved Minor",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "budget_limit_minor",
+    "currency",
+    "reserved_minor",
+    "actual_minor",
+    "uncertain_reserved_minor",
+    "available_minor",
+    "cost_source"
+  ],
+  "title": "CostSummary",
+  "type": "object"
+}

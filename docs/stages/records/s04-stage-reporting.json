@@ -1,0 +1,56 @@
+{
+  "recorded_at": "2026-12-12",
+  "gate_note": "G0/G1/G2 미통과. 실제 공급자는 disabled이며 실상품 수락은 대기 중입니다.",
+  "id": "s04-stage-reporting",
+  "order": 4,
+  "title": "단계별 보고서·반응형 대시보드",
+  "version": "0.2.3",
+  "status": "completed",
+  "basis": "current",
+  "summary": "한 단계 데이터에서 Markdown과 독립 HTML을 생성하고 이전 완료 기록도 보고서 쌍으로 정리합니다.",
+  "outcomes": [
+    "단계별 Markdown·HTML 및 전체 목록",
+    "완료·진행·대기 상태와 역사 기록 구분",
+    "외부 CDN 없는 반응형 화면·필터·키보드 탐색",
+    "G0 설정 접근 오류·환경변수 확장 차단 및 단계 완료 지침·CI 연결"
+  ],
+  "checks": [
+    {
+      "label": "백엔드 전체 회귀",
+      "status": "passed",
+      "result": "133개 통과: 실제 PostgreSQL·FFmpeg 포함"
+    },
+    {
+      "label": "Windows 단위검사",
+      "status": "passed",
+      "result": "82개 통과: 전체 회귀의 단위 부분 재확인"
+    },
+    {
+      "label": "브라우저 전체 회귀",
+      "status": "passed",
+      "result": "6개 통과: 제작 흐름 3개 + 단계 대시보드 3개"
+    },
+    {
+      "label": "반응형·접근성·오프라인",
+      "status": "passed",
+      "result": "360/768/1440px, 필터·키보드·axe·가로 넘침·외부 요청 없음"
+    },
+    {
+      "label": "버전·종속성·계약·생성 결과",
+      "status": "passed",
+      "result": "0.2.3 일치, 설치·빌드·린트·보고서 일치 검사 통과"
+    }
+  ],
+  "next_step": "실제 G0의 누락 자료를 준비한 뒤 공급자·비용·품질 검증을 진행합니다.",
+  "evidence": [
+    {
+      "label": "단계 보고서 생성 절차",
+      "path": "docs/runbooks/STAGE_REPORTING.md"
+    },
+    {
+      "label": "이번 단계 상세 검증",
+      "path": "docs/qa/reports/STAGE_REPORTING_2026-12-12.md"
+    }
+  ],
+  "blockers": []
+}

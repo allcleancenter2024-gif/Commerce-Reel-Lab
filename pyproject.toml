@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "commerce-reel-lab"
+version = "0.2.3"
+description = "Commerce Reel Lab private MVP API"
+requires-python = ">=3.13,<3.15"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "python-multipart>=0.0.20,<1",
+  "redis>=6,<8",
+  "uvicorn>=0.34,<1",
+  "sqlalchemy>=2.0,<2.1",
+  "alembic>=1.15,<2",
+  "psycopg[binary]>=3.2,<4",
+  "pydantic-settings>=2.8,<3",
+  "python-dotenv>=1.2,<2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10",
+    "ruff>=0.11,<1",
+    "jsonschema>=4.23,<5",
+    "httpx2>=2.18.1",
+]
+
+[project.scripts]
+commerce-api = "commerce_api.cli:main"
+commerce-worker = "commerce_worker.runner:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["services/api/commerce_api", "packages/core/commerce_core", "services/worker/commerce_worker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+cache_dir = ".local/pytest-cache"
+markers = ["integration: requires TEST_DATABASE_URL pointing to disposable PostgreSQL"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+indent-style = "space"
